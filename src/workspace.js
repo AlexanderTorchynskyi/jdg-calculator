@@ -61,12 +61,17 @@ function invoiceStats(entries) {
   return { invoiceCount: invoiced.length, averageInvoice: averageHalfUp(total, invoiced.length) };
 }
 
+function hoursStats(entries) {
+  const total = entries.reduce((sum, entry) => sum + BigInt(entry.hours), 0n);
+  return { totalHours: total, averageHours: averageHalfUp(total, entries.length) };
+}
+
 export function summarizeEarnings(records) {
   const months = [...records]
     .sort((a, b) => b.month.localeCompare(a.month))
     .map((record) => {
       const result = calculate(record);
-      return { month: record.month, netto: result.netto, brutto: result.brutto };
+      return { month: record.month, hours: record.hours, netto: result.netto, brutto: result.brutto };
     });
   const total = months.reduce((sum, entry) => sum + entry.netto, 0n);
   const byYear = new Map();
@@ -78,11 +83,13 @@ export function summarizeEarnings(records) {
     year,
     count: entries.length,
     average: averageHalfUp(entries.reduce((sum, entry) => sum + entry.netto, 0n), entries.length),
+    ...hoursStats(entries),
     ...invoiceStats(entries),
   }));
   return {
     months, years, total, count: months.length,
     average: averageHalfUp(total, months.length),
+    ...hoursStats(months),
     ...invoiceStats(months),
   };
 }

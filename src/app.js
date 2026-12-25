@@ -1,5 +1,5 @@
 import './styles.css';
-import { FIELDS, validateInputs, calculate, money } from './calculator.js';
+import { FIELDS, validateInputs, calculate, decimal, money } from './calculator.js';
 import { currentMonth, emptyWorkspace, monthLabel, selectMonth, summarizeEarnings, validMonth } from './workspace.js';
 import { createBackend } from './backend.js';
 
@@ -18,6 +18,11 @@ let touched = new Set();
 let isSaved = false;
 let ready = false;
 let view = 'calculator';
+
+function hours(value) {
+  const formatted = decimal(Number(value));
+  return `${formatted.endsWith('.00') ? formatted.slice(0, -3) : formatted} hrs`;
+}
 
 function status(id, message, error = false) {
   $(id).textContent = message;
@@ -100,6 +105,7 @@ function renderEarnings() {
   const summary = summarizeEarnings(workspace.records);
   $('earnings-total').textContent = summary.count ? money(summary.total) : '—';
   $('earnings-average').textContent = summary.count ? money(summary.average) : '—';
+  $('hours-average').textContent = summary.count ? hours(summary.averageHours) : '—';
   $('earnings-count').textContent = summary.count
     ? `Over ${summary.count} saved ${summary.count === 1 ? 'month' : 'months'}`
     : 'No months saved';
@@ -121,10 +127,13 @@ function renderEarnings() {
     const invoice = document.createElement('td');
     invoice.className = 'amount';
     invoice.textContent = entry.invoiceCount ? money(entry.averageInvoice) : '—';
+    const workingHours = document.createElement('td');
+    workingHours.className = 'amount';
+    workingHours.textContent = hours(entry.averageHours);
     const netto = document.createElement('td');
     netto.className = entry.average < 0n ? 'amount negative' : 'amount';
     netto.textContent = money(entry.average);
-    row.append(year, invoice, netto);
+    row.append(year, invoice, workingHours, netto);
     return row;
   }));
   $('earnings-empty').hidden = summary.count > 0;
@@ -141,10 +150,13 @@ function renderEarnings() {
       if (month === entry.month) setView('calculator');
     });
     monthCell.append(open);
+    const workingHours = document.createElement('td');
+    workingHours.className = 'amount';
+    workingHours.textContent = hours(entry.hours);
     const amount = document.createElement('td');
     amount.className = entry.netto < 0n ? 'amount negative' : 'amount';
     amount.textContent = money(entry.netto);
-    row.append(monthCell, amount);
+    row.append(monthCell, workingHours, amount);
     return row;
   }));
 }

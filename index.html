@@ -68,6 +68,9 @@
             <section class="summary-card brutto-card">
               <span class="eyebrow">AVERAGE PER MONTH</span><strong id="earnings-average" class="total">—</strong><span id="earnings-count" class="small">No months saved</span>
             </section>
+            <section class="summary-card hours-card">
+              <span class="eyebrow">AVERAGE WORKING HOURS</span><strong id="hours-average" class="total">—</strong><span id="hours-count" class="small">Across all saved months</span>
+            </section>
           </div>
           <section class="panel" aria-labelledby="invoice-title">
             <div class="section-heading"><h2 id="invoice-title">Average invoice</h2><span class="small muted">Brutto, months with an invoice</span></div>
@@ -75,7 +78,7 @@
             <p id="years-empty" class="empty-history">Nothing saved yet.<br>Save a month to see yearly averages.</p>
             <table id="years-table" class="earnings-table" hidden>
               <caption class="visually-hidden">Averages by year</caption>
-              <thead><tr><th scope="col">Year</th><th scope="col" class="amount">Avg invoice</th><th scope="col" class="amount">Avg netto</th></tr></thead>
+              <thead><tr><th scope="col">Year</th><th scope="col" class="amount">Avg invoice</th><th scope="col" class="amount">Avg hours</th><th scope="col" class="amount">Avg netto</th></tr></thead>
               <tbody id="years-body"></tbody>
             </table>
           </section>
@@ -83,7 +86,7 @@
             <div class="section-heading"><h2 id="earnings-title">Month by month</h2><button id="earnings-refresh" class="text-button">Refresh</button></div>
             <p id="earnings-empty" class="empty-history">Nothing saved yet.<br>Save a month to see what you have earned.</p>
             <table id="earnings-table" class="earnings-table" hidden>
-              <thead><tr><th scope="col">Month</th><th scope="col" class="amount">Netto</th></tr></thead>
+              <thead><tr><th scope="col">Month</th><th scope="col" class="amount">Hours</th><th scope="col" class="amount">Netto</th></tr></thead>
               <tbody id="earnings-body"></tbody>
             </table>
           </section>

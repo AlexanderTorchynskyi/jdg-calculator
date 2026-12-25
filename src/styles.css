@@ -39,7 +39,7 @@ h2 { font-size: 1.06rem; font-weight: 600; margin-bottom: 0; letter-spacing: -.2
 .view-tab { background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 16px; color: var(--muted); font-size: .8rem; font-weight: 550; }
 .view-tab[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
 .earnings-view { display: grid; gap: 4px; }
-.summary-grid.earnings-summary { margin-top: 0; }
+.summary-grid.earnings-summary { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .earnings-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .earnings-table th { text-align: left; font-size: .65rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); font-weight: 650; padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .earnings-table td { padding: 0; border-bottom: 1px solid var(--border); }
@@ -96,9 +96,10 @@ input[aria-invalid="true"] { outline: 1px solid #ad4b40; }
 .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
 .summary-card { border-radius: 14px; padding: 25px; display: flex; flex-direction: column; gap: 13px; min-width: 0; }
 .brutto-card { border: 1px solid #dce5d6; background: #edf2e6; }
+.hours-card { border: 1px solid #d7e2de; background: #e8f0ed; }
 .netto-card { background: var(--green); color: #fff; }
 .netto-card .eyebrow, .netto-card .small { color: #c1d6c3; }
-.brutto-card .eyebrow, .brutto-card .small { color: #5b7056; }
+.brutto-card .eyebrow, .brutto-card .small, .hours-card .eyebrow, .hours-card .small { color: #5b7056; }
 .summary-card .eyebrow { font-size: .62rem; }
 .total { font-weight: 600; letter-spacing: -1px; font-size: clamp(1.3rem, 2.6vw, 2.2rem); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .summary-card .small { font-size: .68rem; }

@@ -133,9 +133,12 @@ test('calendar validation and local current month', () => {
   assert.throws(() => selectMonth(emptyWorkspace(), '2026-13'));
 });
 
-test('earnings summary totals netto across months, newest first', () => {
+test('earnings summary totals netto and hours across months, newest first', () => {
   const record = (month, values) => ({ month, ...sample(values) });
-  assert.deepEqual(summarizeEarnings([]), { months: [], years: [], total: 0n, count: 0, average: 0n, invoiceCount: 0, averageInvoice: 0n });
+  assert.deepEqual(summarizeEarnings([]), {
+    months: [], years: [], total: 0n, count: 0, average: 0n,
+    totalHours: 0n, averageHours: 0n, invoiceCount: 0, averageInvoice: 0n,
+  });
   const summary = summarizeEarnings([
     record('2026-01', { hours: '160' }),
     record('2026-03', { hours: '0' }),
@@ -146,6 +149,9 @@ test('earnings summary totals netto across months, newest first', () => {
   assert.equal(summary.total, 1_634_900n);
   assert.equal(summary.count, 3);
   assert.equal(summary.average, 544_967n);
+  assert.equal(summary.totalHours, 28_000n);
+  assert.equal(summary.averageHours, 9_333n);
+  assert.deepEqual(summary.months.map((entry) => entry.hours), [0, 12_000, 16_000]);
 });
 
 test('earnings average rounds half away from zero', () => {
@@ -170,8 +176,20 @@ test('earnings summary averages invoices overall and per year, skipping months w
   assert.deepEqual(summary.years.map((entry) => entry.year), ['2026', '2025']);
   const [y2026, y2025] = summary.years;
   assert.deepEqual([y2026.count, y2026.invoiceCount, y2026.averageInvoice], [3, 2, 1_722_000n]);
+  assert.equal(y2026.averageHours, 9_333n);
   assert.equal(y2026.average, 544_967n);
   assert.deepEqual([y2025.count, y2025.invoiceCount, y2025.averageInvoice], [1, 1, 1_230_000n]);
+  assert.equal(y2025.averageHours, 10_000n);
   const onlyZero = summarizeEarnings([record('2026-01', { hours: '0' })]);
   assert.deepEqual([onlyZero.invoiceCount, onlyZero.averageInvoice, onlyZero.years[0].invoiceCount], [0, 0n, 0]);
+});
+
+test('working-hours averages preserve legacy fractional snapshots and round half up', () => {
+  const record = (month, hours) => ({ month, ...sample(), hours });
+  const summary = summarizeEarnings([
+    record('2026-01', 10_050),
+    record('2026-02', 10_049),
+  ]);
+  assert.equal(summary.averageHours, 10_050n);
+  assert.equal(summary.years[0].averageHours, 10_050n);
 });
